@@ -3,8 +3,8 @@ import { z } from "zod";
 import type { ChatErrorCode } from "./types";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
-/** OpenRouter's own router; override with the OPENROUTER_MODEL secret. */
-export const DEFAULT_OPENROUTER_MODEL = "openrouter/auto";
+/** Free model on OpenRouter; override with the OPENROUTER_MODEL secret. Documented in README.md. */
+export const DEFAULT_OPENROUTER_MODEL = "z-ai/glm-5.3:free";
 const REQUEST_TIMEOUT_MS = 60_000;
 
 export type ModelMessage = { role: "system" | "user" | "assistant"; content: string };
