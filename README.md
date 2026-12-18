@@ -31,7 +31,7 @@ npm run dev
 ## Asistente Álamo: conexión con la IA
 
 - **Proveedor:** OpenRouter (`https://openrouter.ai/api/v1/chat/completions`).
-- **Modelo:** `z-ai/glm-5.3:free` (Z.ai: GLM 5.3, gratuito). Definido en `src/lib/chat/openrouter.server.ts` como `DEFAULT_OPENROUTER_MODEL`.
+- **Modelo:** `nvidia/nemotron-3.5-lightning:free` (NVIDIA: Nemotron 3.5 Lightning, gratuito). Definido en `src/lib/chat/openrouter.server.ts` como `DEFAULT_OPENROUTER_MODEL`.
 - **Clave:** secreto `OPENROUTER_API_KEY`, leído solo en el servidor. Nunca se guarda en el repositorio.
 - **Cambiar de modelo sin tocar el código:** crear el secreto opcional `OPENROUTER_MODEL` con el identificador exacto del modelo en OpenRouter.
 
