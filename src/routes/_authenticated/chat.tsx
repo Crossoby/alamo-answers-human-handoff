@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { MessageSquare, Sparkles, Trash2, UserRound } from "lucide-react";
 import { useState } from "react";
@@ -107,6 +107,15 @@ function ChatPage() {
     onError: () => setError("storage"),
   });
 
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    void navigate({ to: "/auth", replace: true });
+  }
+
   function handleSend(content: string) {
     setError(null);
     setDraft("");
@@ -125,7 +134,7 @@ function ChatPage() {
       </a>
 
       <div className="mx-auto grid max-w-360 bg-card shadow-workspace md:rounded-[1.25rem] md:border lg:grid-cols-[12.5rem_minmax(0,1fr)]">
-        <HelpRail email={user.email} onSignOut={() => void supabase.auth.signOut()} />
+        <HelpRail email={user.email} onSignOut={() => void handleSignOut()} />
 
         <main className="min-w-0">
           <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b px-4 py-4 md:px-9 md:py-6">
