@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Chat domain code lives in `src/lib/chat/`: client-safe modules as plain `.ts`, server-only as `*.server.ts`; server functions stay thin in `src/lib/chat.functions.ts`. Why: keeps secrets and provider code out of the browser bundle.
+- The AI provider is called only from `src/lib/chat/openrouter.server.ts`, which returns typed error codes and never throws; user-facing error text lives in `src/lib/chat/errors.ts`. Why: one place to swap provider or wording.
+- Citations shown to users must pass through `parseAssistantReply`, which drops any source not in the database. Why: the assistant must never show invented sources.
+- Assistant messages are inserted only by the server (admin client after auth); RLS lets users insert only their own `user` rows. Why: history integrity per user.
+- Signed-in pages live under `src/routes/_authenticated/` (client-rendered gate, session in the browser).
